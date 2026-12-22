@@ -37,11 +37,12 @@ Fill this in as you go. Short bullet points are fine. Keep it true to your commi
 - One feature branch, never commit or push to master/main -> `feature/wallet-mvp`
 - TICKET-6 arrived: plan pivot and impact, no code yet -> TICKET-6 placed after TICKET-2, TICKET-1/4 dropped (see PLAN.md)
 - 15 minutes left: finish up to TICKET-2, consider TICKET-6, drop the rest -> scope cut recorded in PLAN.md
-- Commit in the cloned exam repo itself on the same feature branch and push -> nested `app/.git` set aside (backup kept outside the repo); work now committed and pushed from the parent repo
+- Commit in the cloned exam repo itself on the same feature branch and push -> nested `app/.git` set aside (backup kept outside the repo); work now committed locally on `feature/wallet-mvp` in the parent repo (not pushed)
+- FE agent: very simple static front end as ES modules (accounts + create, deposit, transfer; one Idempotency-Key per form submission, reused on retry; button disabled while sending; API error messages shown) -> kept after reading every file
 
 ## What I rejected or corrected from the AI
 
-- (what it gave) -> (what was wrong) -> (what I did instead)
+- FE agent's `setMsg` replaced the element's class with `ok`/`err` -> status lines lost their `msg` layout class -> set `msg ok` / `msg err` instead
 
 ## How I checked it works
 
@@ -49,6 +50,8 @@ Fill this in as you go. Short bullet points are fine. Keep it true to your commi
 
 ## Not done or known to be broken
 
+- API routes not written yet: `src/app.ts` and `src/server.ts` are missing, so the API container exits on start and the health test fails (red step of TDD). No migrations yet, so TICKET-5 and TICKET-2 are not working.
+- Front end is written but cannot work until the API exists.
 - TICKET-3 (required) dropped for time, so delivery is capped below L4 even if TICKET-5 and TICKET-2 work.
 - TICKET-1 and TICKET-4 (optional) dropped.
 - The first plan commit was made in a nested `app/` repo; after moving to the parent repo, PLAN.md's earlier version is only in that backup, not in this branch's history.
